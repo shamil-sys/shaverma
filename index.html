@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta name="description" content="Шаурма №1 — восточный вкус в каждом кусочке. Демонстрационный сайт шаурмичной в Белогорске.">
+  <title>Шаурма №1 — Восточный вкус</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0b0b;
+      --panel: #151515;
+      --panel-2: #1d1b17;
+      --gold: #d7ad52;
+      --gold-bright: #f0cd79;
+      --cream: #f4ead7;
+      --muted: #aaa295;
+      --line: rgba(215,173,82,.24);
+      --red: #7e2922;
+      --shadow: 0 24px 70px rgba(0,0,0,.42);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--cream); font-family: Manrope, Arial, sans-serif; }
+    body.locked { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, textarea, select { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1160px, calc(100% - 40px)); margin: 0 auto; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .2em; font-size: 11px; font-weight: 800; }
+    .section { padding: 88px 0; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:24px; margin-bottom:30px; }
+    .section-head h2 { margin: 9px 0 0; font: 700 clamp(30px,4vw,48px)/1.08 'Playfair Display', Georgia, serif; }
+    .section-head p { color: var(--muted); max-width: 430px; line-height:1.7; margin:0; font-size:14px; }
+    .gold { color: var(--gold-bright); }
+    .btn { border:0; border-radius: 999px; padding: 15px 23px; font-weight:800; transition:transform .2s, box-shadow .2s, background .2s; display:inline-flex; align-items:center; justify-content:center; gap:10px; }
+    .btn:hover { transform:translateY(-2px); }
+    .btn-gold { background:linear-gradient(135deg,#f0cf80,#c89536); color:#17120a; box-shadow:0 10px 28px rgba(215,173,82,.2); }
+    .btn-gold:hover { box-shadow:0 14px 36px rgba(215,173,82,.32); }
+    .btn-outline { background:transparent; color:var(--cream); border:1px solid var(--line); }
+    .btn-outline:hover { border-color:var(--gold); }
+    .icon-btn { width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#191714;color:var(--cream);display:grid;place-items:center; }
+    .notice { background:#211b11; border-bottom:1px solid rgba(215,173,82,.18); color:#d5c19a; text-align:center; font-size:11px; padding:9px 16px; letter-spacing:.04em; }
+    header { position:sticky; top:0; z-index:20; background:rgba(11,11,11,.88); backdrop-filter:blur(16px); border-bottom:1px solid rgba(255,255,255,.06); }
+    .nav { min-height:78px; display:flex; align-items:center; justify-content:space-between; gap:25px; }
+    .brand { display:flex; align-items:center; gap:12px; min-width:max-content; }
+    .brand-mark { width:43px;height:43px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:13px;color:var(--gold-bright);font-size:21px;transform:rotate(-4deg); }
+    .brand-name { font:800 17px/1 'Playfair Display',Georgia,serif; letter-spacing:.035em; color:var(--gold-bright); }
+    .brand-sub { display:block;color:#a89c83;font-size:8px;letter-spacing:.23em;margin-top:6px;font-weight:800; }
+    .nav-links { display:flex; align-items:center; gap:29px; color:#d6cdbd; font-size:13px; font-weight:700; }
+    .nav-links a { transition:color .2s; }
+    .nav-links a:hover { color:var(--gold-bright); }
+    .nav-actions { display:flex; align-items:center; gap:12px; }
+    .cart-trigger { position:relative; border:1px solid var(--line); background:#171512; color:var(--cream); border-radius:999px; padding:11px 16px; display:flex; align-items:center; gap:10px; font-weight:800; }
+    .cart-count { min-width:21px;height:21px;border-radius:50%;background:var(--gold);color:#17120a;font-size:11px;display:grid;place-items:center; }
+    .menu-toggle { display:none; }
+
+    .hero { min-height:670px; position:relative; overflow:hidden; display:flex; align-items:center; border-bottom:1px solid rgba(215,173,82,.13); }
+    .hero:before { content:""; position:absolute; inset:0; background:radial-gradient(ellipse at 73% 44%,rgba(154,93,26,.17),transparent 38%),linear-gradient(90deg,#0b0b0b 0%,rgba(11,11,11,.95) 35%,rgba(11,11,11,.45) 73%,#0b0b0b 100%); z-index:1; }
+    .hero-photo { position:absolute; right:-3%; top:5%; width:66%; height:90%; object-fit:cover; object-position:center; opacity:.78; filter:saturate(.88) contrast(1.05); mask-image:linear-gradient(90deg,transparent 0%,black 27%,black 84%,transparent 100%); }
+    .hero-pattern { position:absolute; inset:0; opacity:.12; pointer-events:none; background-image:repeating-linear-gradient(45deg,transparent 0 34px,rgba(215,173,82,.12) 35px,transparent 36px 70px); mask-image:linear-gradient(90deg,black,transparent 70%); }
+    .hero-content { position:relative; z-index:2; padding:90px 0 105px; max-width:630px; }
+    .hero-kicker { display:inline-flex; align-items:center; gap:10px; border:1px solid var(--line); border-radius:999px; padding:8px 13px; color:#dac69a; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; background:rgba(16,14,10,.65); }
+    .hero-kicker i { width:7px;height:7px;background:var(--gold);border-radius:50%;box-shadow:0 0 13px var(--gold); }
+    h1 { font:800 clamp(46px,7vw,82px)/.98 'Playfair Display',Georgia,serif; letter-spacing:-.035em; margin:26px 0 21px; max-width:690px; }
+    h1 span { color:var(--gold-bright); display:block; }
+    .hero-copy { max-width:470px; color:#c0b7a8; font-size:15px; line-height:1.8; margin:0 0 29px; }
+    .hero-buttons { display:flex; flex-wrap:wrap; gap:12px; }
+    .hero-points { display:flex; flex-wrap:wrap; gap:25px; margin-top:44px; color:#c9bda7; font-size:11px; font-weight:700; }
+    .hero-points span { display:flex;align-items:center;gap:8px; }
+    .hero-points b { color:var(--gold);font-size:16px; }
+    .hero-stamp { position:absolute; z-index:2; right:8%; bottom:13%; width:118px;height:118px;border:1px solid rgba(240,205,121,.7);border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--gold-bright);font-size:10px;letter-spacing:.15em;font-weight:800;transform:rotate(12deg);background:rgba(11,11,11,.46);box-shadow:0 0 0 7px rgba(215,173,82,.07); }
+    .hero-stamp strong { display:block;font:700 29px 'Playfair Display',Georgia,serif;letter-spacing:0; }
+
+    .features { padding:25px 0; border-bottom:1px solid rgba(255,255,255,.06); background:#10100f; }
+    .features-grid { display:grid;grid-template-columns:repeat(4,1fr);gap:20px; }
+    .feature { display:flex;align-items:center;gap:12px;padding:8px 10px; }
+    .feature-icon { width:40px;height:40px;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:18px;flex-shrink:0; }
+    .feature strong { display:block;font-size:12px; }
+    .feature small { display:block;color:var(--muted);font-size:10px;margin-top:4px; }
+
+    .menu-section { background:linear-gradient(180deg,#0b0b0b,#10100e 55%,#0b0b0b); }
+    .filters { display:flex; flex-wrap:wrap; gap:9px; margin:0 0 25px; }
+    .filter { border:1px solid var(--line);background:transparent;color:#c7bdad;padding:10px 17px;border-radius:999px;font-size:12px;font-weight:800;transition:.2s; }
+    .filter.active,.filter:hover { background:var(--gold);color:#17120a;border-color:var(--gold); }
+    .products-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:19px; }
+    .product-card { background:linear-gradient(145deg,#1b1a17,#121211);border:1px solid rgba(215,173,82,.14);border-radius:19px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s; }
+    .product-card:hover { transform:translateY(-5px);border-color:rgba(215,173,82,.5);box-shadow:var(--shadow); }
+    .product-image { height:205px;position:relative;overflow:hidden;background:#272019; }
+    .product-image img { width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s; }
+    .product-card:hover .product-image img { transform:scale(1.06); }
+    .product-tag { position:absolute;top:13px;left:13px;background:rgba(11,11,11,.82);border:1px solid rgba(215,173,82,.4);color:var(--gold-bright);border-radius:999px;padding:7px 10px;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(8px); }
+    .product-body { padding:17px 18px 18px; }
+    .product-title-row { display:flex;justify-content:space-between;gap:12px;align-items:start; }
+    .product-title { margin:0;font:700 20px 'Playfair Display',Georgia,serif; }
+    .product-price { color:var(--gold-bright);font-weight:800;font-size:17px;white-space:nowrap; }
+    .product-desc { color:#aaa295;font-size:11px;line-height:1.65;min-height:36px;margin:9px 0 15px; }
+    .product-bottom { display:flex;align-items:center;justify-content:space-between;gap:10px; }
+    .product-weight { color:#817a6e;font-size:10px; }
+    .add-btn { border:1px solid rgba(215,173,82,.5);background:rgba(215,173,82,.1);color:var(--gold-bright);padding:10px 14px;border-radius:999px;font-size:11px;font-weight:800;transition:.2s; }
+    .add-btn:hover { background:var(--gold);color:#17120a; }
+    .menu-note { color:#8f8779;font-size:10px;margin-top:20px;line-height:1.6; }
+
+    .about-grid { display:grid;grid-template-columns:1fr 1fr;gap:65px;align-items:center; }
+    .about-visual { position:relative;min-height:440px; }
+    .about-visual img { width:88%;height:410px;object-fit:cover;border-radius:22px;border:1px solid rgba(215,173,82,.3); }
+    .about-visual:after { content:"";position:absolute;right:0;bottom:0;width:58%;height:54%;border:1px solid var(--gold);border-radius:20px;z-index:-1; }
+    .about-seal { position:absolute;right:0;top:32px;background:var(--gold);color:#17120a;width:112px;height:112px;border-radius:50%;display:grid;place-items:center;text-align:center;font-size:10px;font-weight:900;letter-spacing:.08em;transform:rotate(9deg);box-shadow:0 12px 30px #000; }
+    .about-seal strong { font:700 25px 'Playfair Display',Georgia,serif;display:block; }
+    .about-copy h2 { font:700 clamp(32px,4vw,48px)/1.08 'Playfair Display',Georgia,serif;margin:12px 0 18px; }
+    .about-copy p { color:#aaa295;font-size:13px;line-height:1.9;margin:0 0 14px; }
+    .about-list { display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:27px; }
+    .about-list div { border-left:2px solid var(--gold);padding-left:12px; }
+    .about-list b { display:block;font-size:12px; }
+    .about-list small { color:#928a7d;font-size:10px;display:block;margin-top:4px; }
+
+    .promo { padding:0 0 88px; }
+    .promo-card { position:relative;overflow:hidden;border:1px solid rgba(215,173,82,.42);border-radius:24px;padding:42px 48px;background:radial-gradient(circle at 87% 45%,rgba(215,173,82,.22),transparent 28%),linear-gradient(110deg,#261b11,#171512 60%,#251c11); }
+    .promo-card:after { content:"✦";position:absolute;right:11%;top:-50px;color:rgba(240,205,121,.13);font-size:240px;line-height:1; }
+    .promo-card h2 { position:relative;z-index:1;font:700 clamp(28px,4vw,43px) 'Playfair Display',Georgia,serif;margin:10px 0 10px;max-width:620px; }
+    .promo-card p { position:relative;z-index:1;color:#b9ab92;font-size:12px;margin:0 0 22px; }
+    .promo-card .btn { position:relative;z-index:1; }
+
+    .contacts { background:#10100f;border-top:1px solid rgba(255,255,255,.05); }
+    .contact-grid { display:grid;grid-template-columns:1fr 1.15fr;gap:35px; }
+    .contact-info h2 { font:700 clamp(32px,4vw,46px) 'Playfair Display',Georgia,serif;margin:10px 0 25px; }
+    .contact-row { display:flex;gap:13px;margin:18px 0;color:#d9cebb;align-items:flex-start; }
+    .contact-symbol { width:38px;height:38px;flex-shrink:0;border:1px solid var(--line);border-radius:12px;display:grid;place-items:center;color:var(--gold); }
+    .contact-row b { display:block;font-size:12px;margin-bottom:5px; }
+    .contact-row span { color:#9d9486;font-size:11px;line-height:1.6; }
+    .map-placeholder { min-height:310px;border:1px solid var(--line);border-radius:20px;overflow:hidden;position:relative;background:radial-gradient(circle at 40% 40%,rgba(215,173,82,.17),transparent 33%),linear-gradient(135deg,#24221d,#111);display:grid;place-items:center;text-align:center; }
+    .map-placeholder:before,.map-placeholder:after { content:"";position:absolute;background:rgba(215,173,82,.12);height:1px;width:140%;transform:rotate(-22deg); }
+    .map-placeholder:after { transform:rotate(38deg); }
+    .map-pin { position:relative;z-index:1;width:58px;height:58px;border-radius:50% 50% 50% 8px;transform:rotate(-45deg);background:var(--gold);display:grid;place-items:center;color:#18120a;font-size:22px;box-shadow:0 10px 35px rgba(215,173,82,.25); }
+    .map-pin span { transform:rotate(45deg); }
+    .map-label { position:relative;z-index:1;margin-top:18px;color:#d6c7a8;font-size:12px; }
+    .map-label small { display:block;color:#928a7d;font-size:10px;margin-top:6px; }
+
+    footer { border-top:1px solid rgba(215,173,82,.15);padding:24px 0;background:#0a0a0a; }
+    .footer-row { display:flex;justify-content:space-between;align-items:center;gap:18px;color:#80796e;font-size:10px; }
+    .footer-row strong { color:var(--gold);font-family:'Playfair Display',Georgia,serif;font-size:14px; }
+    .demo-disclaimer { color:#8c826f; }
+
+    .overlay { position:fixed;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(5px);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s; }
+    .overlay.open { opacity:1;pointer-events:auto; }
+    .cart-drawer { position:fixed;right:0;top:0;height:100dvh;width:min(440px,100%);z-index:51;background:#131210;border-left:1px solid var(--line);transform:translateX(105%);transition:transform .3s ease;display:flex;flex-direction:column;box-shadow:var(--shadow); }
+    .cart-drawer.open { transform:translateX(0); }
+    .drawer-head { padding:23px 23px 18px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid rgba(255,255,255,.08); }
+    .drawer-head h3 { margin:0;font:700 25px 'Playfair Display',Georgia,serif; }
+    .cart-items { flex:1;overflow:auto;padding:12px 22px; }
+    .empty-cart { min-height:250px;display:grid;place-content:center;text-align:center;color:#928a7d;gap:10px; }
+    .empty-cart .empty-icon { font-size:42px;color:var(--gold); }
+    .cart-item { display:grid;grid-template-columns:66px 1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.07);align-items:center; }
+    .cart-item img { width:66px;height:66px;object-fit:cover;border-radius:12px; }
+    .cart-item h4 { margin:0 0 5px;font:700 15px 'Playfair Display',Georgia,serif; }
+    .cart-item small { color:#9a9183;font-size:10px; }
+    .qty { display:flex;align-items:center;gap:8px;margin-top:8px; }
+    .qty button { width:25px;height:25px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--gold);font-weight:800; }
+    .qty b { min-width:12px;text-align:center;font-size:11px; }
+    .cart-item-price { color:var(--gold-bright);font-size:12px;font-weight:800;white-space:nowrap; }
+    .drawer-bottom { padding:18px 22px 24px;border-top:1px solid rgba(255,255,255,.08); }
+    .sum-row { display:flex;justify-content:space-between;color:#c5bbaa;font-size:12px;margin-bottom:8px; }
+    .sum-row.total { color:var(--cream);font-size:17px;font-weight:800;margin:15px 0 17px; }
+    .drawer-bottom .btn { width:100%; }
+
+    .modal-wrap { position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:18px;opacity:0;pointer-events:none;transition:opacity .25s; }
+    .modal-wrap.open { opacity:1;pointer-events:auto; }
+    .modal { width:min(520px,100%);max-height:min(90dvh,850px);overflow:auto;background:#171613;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);transform:translateY(14px);transition:transform .25s; }
+    .modal-wrap.open .modal { transform:translateY(0); }
+    .modal-head { padding:23px 25px 16px;display:flex;justify-content:space-between;align-items:flex-start;border-bottom:1px solid rgba(255,255,255,.07); }
+    .modal-head h3 { margin:0;font:700 25px 'Playfair Display',Georgia,serif; }
+    .modal-head p { margin:6px 0 0;color:#9e9587;font-size:11px;line-height:1.5; }
+    .checkout-form { padding:21px 25px 25px; }
+    .field { margin-bottom:15px; }
+    .field label { display:block;color:#cfc3ad;font-size:11px;font-weight:800;margin-bottom:7px; }
+    .field input,.field textarea,.field select { width:100%;background:#0e0e0d;border:1px solid rgba(215,173,82,.2);border-radius:11px;padding:13px 14px;color:var(--cream);outline:none;font-size:12px; }
+    .field input:focus,.field textarea:focus,.field select:focus { border-color:var(--gold);box-shadow:0 0 0 3px rgba(215,173,82,.1); }
+    .field textarea { resize:vertical;min-height:75px; }
+    .field select option { background:#171613; }
+    .form-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+    .form-hint { color:#8f8779;font-size:10px;line-height:1.55;margin:13px 0 16px; }
+    .checkout-form .btn { width:100%; }
+    .success { padding:34px 28px;text-align:center; }
+    .success-mark { width:66px;height:66px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:rgba(215,173,82,.13);border:1px solid var(--gold);color:var(--gold-bright);font-size:30px; }
+    .success h3 { font:700 28px 'Playfair Display',Georgia,serif;margin:0 0 10px; }
+    .success p { color:#b5aa98;font-size:12px;line-height:1.7;margin:0 auto 20px;max-width:340px; }
+    .order-number { color:var(--gold-bright);font-weight:800;font-size:13px;margin-bottom:18px; }
+    .toast { position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);z-index:80;background:#e6c16e;color:#17120a;padding:12px 18px;border-radius:999px;font-size:12px;font-weight:800;box-shadow:0 10px 30px #0008;opacity:0;pointer-events:none;transition:.25s;white-space:nowrap; }
+    .toast.show { opacity:1;transform:translate(-50%,0); }
+
+    @media (max-width:900px) {
+      .nav-links { gap:16px;font-size:11px; }
+      .hero { min-height:620px; }
+      .hero-photo { width:77%;right:-18%;opacity:.55; }
+      .hero-stamp { right:5%;bottom:8%; }
+      .products-grid { grid-template-columns:repeat(2,1fr); }
+      .about-grid { gap:35px; }
+    }
+    @media (max-width:680px) {
+      .container { width:min(100% - 30px,520px); }
+      .section { padding:65px 0; }
+      .section-head { display:block; }
+      .section-head p { margin-top:13px; }
+      .nav { min-height:68px; }
+      .nav-links { display:none;position:absolute;top:68px;left:0;right:0;background:#111;border-bottom:1px solid var(--line);padding:18px 22px 22px;flex-direction:column;align-items:flex-start;gap:17px; }
+      .nav-links.open { display:flex; }
+      .nav-links a { font-size:13px; }
+      .nav-actions .btn { display:none; }
+      .menu-toggle { display:grid; }
+      .cart-trigger { padding:10px 12px;font-size:11px; }
+      .hero { min-height:690px;align-items:flex-end; }
+      .hero:before { background:linear-gradient(0deg,#0b0b0b 0%,rgba(11,11,11,.94) 27%,rgba(11,11,11,.38) 72%,rgba(11,11,11,.26) 100%); }
+      .hero-photo { width:120%;height:67%;right:-22%;top:0;opacity:.72;mask-image:linear-gradient(180deg,black 0%,black 62%,transparent 100%); }
+      .hero-content { padding:320px 0 48px; }
+      h1 { font-size:clamp(43px,13vw,64px);margin:18px 0 14px; }
+      .hero-copy { font-size:13px;line-height:1.7; }
+      .hero-points { margin-top:27px;gap:13px 18px; }
+      .hero-stamp { width:86px;height:86px;right:6%;top:34%;bottom:auto;font-size:7px; }
+      .hero-stamp strong { font-size:21px; }
+      .features-grid { grid-template-columns:1fr 1fr;gap:9px; }
+      .feature { padding:7px 0;gap:9px; }
+      .feature-icon { width:34px;height:34px;font-size:15px; }
+      .feature strong { font-size:10px; }
+      .feature small { font-size:9px; }
+      .products-grid { grid-template-columns:1fr 1fr;gap:11px; }
+      .product-image { height:138px; }
+      .product-body { padding:13px 12px 14px; }
+      .product-title { font-size:16px; }
+      .product-price { font-size:13px; }
+      .product-desc { font-size:9px;min-height:46px;margin:7px 0 10px; }
+      .product-weight { font-size:9px; }
+      .add-btn { font-size:9px;padding:9px 10px; }
+      .product-tag { font-size:8px;top:8px;left:8px;padding:6px 8px; }
+      .about-grid,.contact-grid { grid-template-columns:1fr;gap:30px; }
+      .about-visual { min-height:335px; }
+      .about-visual img { height:310px;width:88%; }
+      .about-seal { width:88px;height:88px;font-size:8px; }
+      .about-seal strong { font-size:20px; }
+      .about-list { gap:12px; }
+      .promo { padding-bottom:65px; }
+      .promo-card { padding:28px 23px; }
+      .footer-row { align-items:flex-start;flex-direction:column; }
+      .form-grid { grid-template-columns:1fr;gap:0; }
+      .modal-head,.checkout-form { padding-left:19px;padding-right:19px; }
+    }
+    @media (max-width:380px) {
+      .brand-name { font-size:14px; }
+      .cart-trigger { gap:6px;padding:9px; }
+      .products-grid { grid-template-columns:1fr; }
+      .product-image { height:190px; }
+      .product-desc { min-height:unset; }
+    }
+  </style>
+</head>
+<body>
+  <div class="notice">ДЕМОНСТРАЦИОННЫЙ САЙТ · ЦЕНЫ И ДАННЫЕ УКАЗАНЫ ДЛЯ ПРИМЕРА</div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#home" aria-label="Шаурма номер один — на главную">
+        <span class="brand-mark">✦</span>
+        <span><span class="brand-name">ШАУРМА №1</span><span class="brand-sub">ВОСТОЧНЫЙ ВКУС</span></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Главная</a><a href="#menu">Меню</a><a href="#about">О нас</a><a href="#contacts">Контакты</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-trigger" id="openCart" aria-label="Открыть корзину">Корзина <span class="cart-count" id="cartCount">0</span></button>
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Открыть меню">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-pattern"></div>
+      <img class="hero-photo" src="https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=1500&q=85" alt="Аппетитная шаурма с мясом и овощами">
+      <div class="container">
+        <div class="hero-content">
+          <div class="hero-kicker"><i></i> Уличная еда с восточным характером</div>
+          <h1>НАСТОЯЩИЙ <span>ВОСТОЧНЫЙ</span> ВКУС</h1>
+          <p class="hero-copy">Сочная шаурма, ароматный донер и бургеры, которые хочется повторить. Готовим с душой — выбирай любимое и оформляй заказ онлайн.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-gold" href="#menu">Смотреть меню <span>↗</span></a>
+            <button class="btn btn-outline" id="heroCart">Перейти к заказу</button>
+          </div>
+          <div class="hero-points"><span><b>✦</b> Сочные начинки</span><span><b>✦</b> Фирменные соусы</span><span><b>✦</b> Готовим при заказе</span></div>
+        </div>
+      </div>
+      <div class="hero-stamp"><div><strong>№1</strong>В СВОЁМ<br>ВКУСЕ</div></div>
+    </section>
+
+    <section class="features">
+      <div class="container features-grid">
+        <div class="feature"><span class="feature-icon">♨</span><span><strong>Готовим при заказе</strong><small>Горячо и ароматно</small></span></div>
+        <div class="feature"><span class="feature-icon">✧</span><span><strong>Щедрая начинка</strong><small>Вкус в каждом кусочке</small></span></div>
+        <div class="feature"><span class="feature-icon">◈</span><span><strong>Свежие продукты</strong><small>Внимание к деталям</small></span></div>
+        <div class="feature"><span class="feature-icon">⌁</span><span><strong>Удобный заказ</strong><small>Пара минут — и готово</small></span></div>
+      </div>
+    </section>
+
+    <section class="section menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="eyebrow">Выбирай любимое</div><h2>Наше <span class="gold">меню</span></h2></div>
+          <p>От классики до фирменных сочетаний. Добавляй любимые позиции в корзину и оформляй демонстрационный заказ.</p>
+        </div>
+        <div class="filters" id="filters">
+          <button class="filter active" data-filter="all">Всё меню</button>
+          <button class="filter" data-filter="shawarma">Шаурма</button>
+          <button class="filter" data-filter="doner">Донер</button>
+          <button class="filter" data-filter="burger">Бургеры</button>
+          <button class="filter" data-filter="drinks">Напитки</button>
+        </div>
+        <div class="products-grid" id="productsGrid"></div>
+        <div class="menu-note">* Цены, состав и вес блюд примерные и используются только для демонстрации сайта. Перед реальным запуском их можно заменить.</div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-visual">
+          <img src="https://images.unsplash.com/photo-1553909489-cd47e0ef937f?auto=format&fit=crop&w=1000&q=85" alt="Свежеприготовленный сэндвич с сочной начинкой">
+          <div class="about-seal"><div><strong>100%</strong>ВКУСА<br>И НАСТРОЕНИЯ</div></div>
+        </div>
+        <div class="about-copy">
+          <div class="eyebrow">Наша философия</div>
+          <h2>Вкус, который <span class="gold">собирает</span> за одним столом</h2>
+          <p>«Шаурма №1» — место для тех, кто ценит насыщенный вкус, щедрые порции и простую радость горячей еды. Мы вдохновляемся восточной уличной кухней и добавляем свой характер.</p>
+          <p>Наша идея проста: понятное меню, аппетитные сочетания и удобный заказ без лишних шагов.</p>
+          <div class="about-list">
+            <div><b>С любовью к вкусу</b><small>Каждая позиция продумана</small></div>
+            <div><b>Восточный характер</b><small>Пряности и фирменные соусы</small></div>
+            <div><b>Удобно заказать</b><small>Корзина прямо на сайте</small></div>
+            <div><b>Всегда по делу</b><small>Ничего лишнего — только вкус</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="promo">
+      <div class="container">
+        <div class="promo-card">
+          <div class="eyebrow">Голодным не уходят</div>
+          <h2>Твой любимый вкус уже <span class="gold">ждёт тебя</span></h2>
+          <p>Выбери блюдо из меню, добавь в корзину и попробуй, как работает онлайн-заказ.</p>
+          <a class="btn btn-gold" href="#menu">Выбрать блюдо <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contacts" id="contacts">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <div class="eyebrow">Будем рады видеть</div>
+          <h2>Мы <span class="gold">на связи</span></h2>
+          <div class="contact-row"><div class="contact-symbol">⌖</div><div><b>Где нас найти</b><span>Белогорск<br>Точный адрес добавим перед запуском</span></div></div>
+          <div class="contact-row"><div class="contact-symbol">◷</div><div><b>Время работы</b><span>Демонстрационный график: ежедневно, 10:00–22:00</span></div></div>
+          <div class="contact-row"><div class="contact-symbol">☎</div><div><b>Телефон</b><span>Номер телефона будет добавлен перед публикацией</span></div></div>
+          <div class="contact-row"><div class="contact-symbol">➤</div><div><b>Telegram</b><span>Подключим при запуске. Сейчас заявки остаются только в демонстрации на сайте.</span></div></div>
+        </div>
+        <div class="map-placeholder">
+          <div><div class="map-pin"><span>✦</span></div><div class="map-label">ШАУРМА №1<small>Белогорск · адрес уточняется</small></div></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row"><div><strong>ШАУРМА №1</strong><span> · Восточный вкус</span></div><div class="demo-disclaimer">Демонстрационный сайт. Заказы не передаются и не отправляются.</div><div>© <span id="year"></span> Шаурма №1</div></div>
+  </footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Корзина" aria-hidden="true">
+    <div class="drawer-head"><h3>Твоя корзина</h3><button class="icon-btn" id="closeCart" aria-label="Закрыть корзину">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="drawer-bottom" id="cartBottom">
+      <div class="sum-row"><span>Товары</span><b id="cartSubtotal">0 ₽</b></div>
+      <div class="sum-row"><span>Доставка</span><b>Рассчитывается отдельно</b></div>
+      <div class="sum-row total"><span>Итого</span><span id="cartTotal">0 ₽</span></div>
+      <button class="btn btn-gold" id="checkoutBtn">Оформить заказ →</button>
+    </div>
+  </aside>
+
+  <div class="modal-wrap" id="checkoutWrap" role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal" id="checkoutModal">
+      <div id="checkoutContent">
+        <div class="modal-head"><div><h3 id="checkoutTitle">Оформление заказа</h3><p>Заполни данные — покажем подтверждение заказа.</p></div><button class="icon-btn" id="closeCheckout" aria-label="Закрыть">✕</button></div>
+        <form class="checkout-form" id="checkoutForm">
+          <div class="field"><label for="customerName">Твоё имя *</label><input id="customerName" name="name" placeholder="Например, Алексей" required maxlength="60"></div>
+          <div class="form-grid">
+            <div class="field"><label for="customerPhone">Телефон *</label><input id="customerPhone" name="phone" type="tel" placeholder="+7 900 000-00-00" required maxlength="25"></div>
+            <div class="field"><label for="orderType">Получение *</label><select id="orderType" name="type"><option value="Самовывоз">Самовывоз</option><option value="Доставка">Доставка</option></select></div>
+          </div>
+          <div class="field" id="addressField" hidden><label for="customerAddress">Адрес доставки *</label><input id="customerAddress" name="address" placeholder="Улица, дом, квартира" maxlength="120"></div>
+          <div class="field"><label for="customerComment">Комментарий к заказу</label><textarea id="customerComment" name="comment" placeholder="Например, не добавлять острый соус"></textarea></div>
+          <div class="form-hint">Демонстрационный режим: заказ будет показан как оформленный, но не отправится в Telegram, ресторан или на сервер. Не вводи реальные персональные данные.</div>
+          <button class="btn btn-gold" type="submit">Подтвердить заказ · <span id="formTotal">0 ₽</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const products = [
+      {id:1,category:'shawarma',name:'Классическая',price:290,weight:'350 г',desc:'Курица, свежие овощи, фирменный чесночный соус.',tag:'Хит продаж',image:'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=800&q=82'},
+      {id:2,category:'shawarma',name:'Сырная',price:340,weight:'380 г',desc:'Курица, тянущийся сыр, овощи и нежный соус.',tag:'Сырный восторг',image:'https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=800&q=82'},
+      {id:3,category:'shawarma',name:'Острая',price:320,weight:'360 г',desc:'Сочная курица, хрустящие овощи и пикантный соус.',tag:'С огоньком',image:'https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=82'},
+      {id:4,category:'doner',name:'Донер классический',price:350,weight:'400 г',desc:'Мясо, овощи, лепёшка и фирменный восточный соус.',tag:'Сытный выбор',image:'https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=82'},
+      {id:5,category:'doner',name:'Донер сырный',price:390,weight:'420 г',desc:'Румяное мясо, сыр, свежие овощи и сливочный соус.',tag:'Фирменный',image:'https://images.unsplash.com/photo-1561651823-34feb02250e4?auto=format&fit=crop&w=800&q=82'},
+      {id:6,category:'burger',name:'Бургер №1',price:420,weight:'320 г',desc:'Сочная котлета, сыр, салат, томат и фирменный соус.',tag:'Выбор шефа',image:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=82'},
+      {id:7,category:'burger',name:'Чизбургер',price:380,weight:'290 г',desc:'Говяжья котлета, двойной сыр, огурчик и соус.',tag:'Классика',image:'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=82'},
+      {id:8,category:'drinks',name:'Лимонад',price:150,weight:'500 мл',desc:'Освежающий прохладительный напиток.',tag:'Освежает',image:'https://images.unsplash.com/photo-1513558161293-cdab765004a0?auto=format&fit=crop&w=800&q=82'},
+      {id:9,category:'drinks',name:'Айран',price:130,weight:'500 мл',desc:'Кисломолочный напиток — отлично к шаурме.',tag:'Восточная классика',image:'https://images.unsplash.com/photo-1550583724-b2692b85b150?auto=format&fit=crop&w=800&q=82'}
+    ];
+    const money = n => new Intl.NumberFormat('ru-RU').format(n) + ' ₽';
+    let cart = [];
+    let activeFilter = 'all';
+    const $ = id => document.getElementById(id);
+    const grid = $('productsGrid');
+    const overlay = $('overlay');
+    const drawer = $('cartDrawer');
+    const checkoutWrap = $('checkoutWrap');
+
+    function renderProducts() {
+      const shown = products.filter(p => activeFilter === 'all' || p.category === activeFilter);
+      grid.innerHTML = shown.map(p => `
+        <article class="product-card">
+          <div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.style.display='none'"><span class="product-tag">${p.tag}</span></div>
+          <div class="product-body">
+            <div class="product-title-row"><h3 class="product-title">${p.name}</h3><span class="product-price">${money(p.price)}</span></div>
+            <p class="product-desc">${p.desc}</p>
+            <div class="product-bottom"><span class="product-weight">Порция · ${p.weight}</span><button class="add-btn" data-add="${p.id}">+ В корзину</button></div>
+          </div>
+        </article>`).join('');
+    }
+    function subtotal() { return cart.reduce((sum,item) => sum + item.price * item.qty, 0); }
+    function countItems() { return cart.reduce((sum,item) => sum + item.qty, 0); }
+    function renderCart() {
+      $('cartCount').textContent = countItems();
+      $('cartSubtotal').textContent = money(subtotal());
+      $('cartTotal').textContent = money(subtotal());
+      const formTotal = $('formTotal'); if (formTotal) formTotal.textContent = money(subtotal());
+      if (!cart.length) {
+        $('cartItems').innerHTML = '<div class="empty-cart"><div class="empty-icon">✧</div><strong>Корзина пока пуста</strong><span>Добавь что-нибудь вкусное из меню</span></div>';
+        $('checkoutBtn').disabled = true;
+        $('checkoutBtn').style.opacity = '.45';
+      } else {
+        $('checkoutBtn').disabled = false;
+        $('checkoutBtn').style.opacity = '1';
+        $('cartItems').innerHTML = cart.map(item => `
+          <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}" onerror="this.style.display='none'">
+            <div><h4>${item.name}</h4><small>${money(item.price)} · ${item.weight}</small><div class="qty"><button data-qty="${item.id}" data-delta="-1" aria-label="Уменьшить количество">−</button><b>${item.qty}</b><button data-qty="${item.id}" data-delta="1" aria-label="Увеличить количество">+</button></div></div>
+            <div class="cart-item-price">${money(item.price * item.qty)}</div>
+          </div>`).join('');
+      }
+    }
+    function showToast(message) {
+      $('toast').textContent = message;
+      $('toast').classList.add('show');
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => $('toast').classList.remove('show'), 2200);
+    }
+    function openCart() {
+      overlay.classList.add('open'); drawer.classList.add('open'); drawer.setAttribute('aria-hidden','false'); document.body.classList.add('locked');
+    }
+    function closeCart() {
+      drawer.classList.remove('open'); overlay.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); document.body.classList.remove('locked');
+    }
+    function openCheckout() {
+      if (!cart.length) return;
+      closeCart();
+      checkoutWrap.classList.add('open'); document.body.classList.add('locked');
+    }
+    function closeCheckout() { checkoutWrap.classList.remove('open'); document.body.classList.remove('locked'); }
+
+    grid.addEventListener('click', e => {
+      const btn = e.target.closest('[data-add]');
+      if (!btn) return;
+      const product = products.find(p => p.id === Number(btn.dataset.add));
+      const existing = cart.find(item => item.id === product.id);
+      if (existing) existing.qty += 1; else cart.push({...product,qty:1});
+      renderCart(); showToast(`${product.name} добавлена в корзину`);
+    });
+    $('filters').addEventListener('click', e => {
+      const btn = e.target.closest('[data-filter]'); if (!btn) return;
+      activeFilter = btn.dataset.filter;
+      document.querySelectorAll('.filter').forEach(el => el.classList.toggle('active', el === btn));
+      renderProducts();
+    });
+    $('cartItems').addEventListener('click', e => {
+      const btn = e.target.closest('[data-qty]'); if (!btn) return;
+      const item = cart.find(p => p.id === Number(btn.dataset.qty));
+      if (!item) return;
+      item.qty += Number(btn.dataset.delta);
+      if (item.qty <= 0) cart = cart.filter(p => p.id !== item.id);
+      renderCart();
+    });
+    $('openCart').addEventListener('click', openCart);
+    $('heroCart').addEventListener('click', openCart);
+    $('closeCart').addEventListener('click', closeCart);
+    overlay.addEventListener('click', closeCart);
+    $('checkoutBtn').addEventListener('click', openCheckout);
+    $('closeCheckout').addEventListener('click', closeCheckout);
+    checkoutWrap.addEventListener('click', e => { if (e.target === checkoutWrap) closeCheckout(); });
+    $('orderType').addEventListener('change', e => {
+      const delivery = e.target.value === 'Доставка';
+      $('addressField').hidden = !delivery;
+      $('customerAddress').required = delivery;
+    });
+    $('checkoutForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!cart.length) { closeCheckout(); return; }
+      const form = new FormData(e.currentTarget);
+      const name = String(form.get('name') || '').trim();
+      const phone = String(form.get('phone') || '').trim();
+      const type = String(form.get('type') || 'Самовывоз');
+      const address = String(form.get('address') || '').trim();
+      if (!name || !phone || (type === 'Доставка' && !address)) { showToast('Заполни обязательные поля'); return; }
+      const orderNumber = '№' + String(Math.floor(1000 + Math.random() * 9000));
+      const orderSummary = cart.map(item => `${item.name} × ${item.qty}`).join(', ');
+      $('checkoutContent').innerHTML = `
+        <div class="success">
+          <div class="success-mark">✓</div>
+          <h3>Заказ оформлен!</h3>
+          <p>Спасибо, ${escapeHtml(name)}! Это демонстрационное подтверждение. Твой заказ не отправлен в ресторан или Telegram.</p>
+          <div class="order-number">Демо-заказ ${orderNumber} · ${money(subtotal())}</div>
+          <p><b>Состав:</b> ${escapeHtml(orderSummary)}<br><b>Получение:</b> ${escapeHtml(type)}${address ? '<br><b>Адрес:</b> ' + escapeHtml(address) : ''}</p>
+          <button class="btn btn-gold" id="finishOrder">Отлично!</button>
+        </div>`;
+      cart = []; renderCart();
+      $('finishOrder').addEventListener('click', () => {
+        closeCheckout();
+        $('checkoutContent').innerHTML = `
+          <div class="modal-head"><div><h3 id="checkoutTitle">Оформление заказа</h3><p>Заполни данные — покажем подтверждение заказа.</p></div><button class="icon-btn" id="closeCheckout" aria-label="Закрыть">✕</button></div>
+          <form class="checkout-form" id="checkoutForm">
+            <div class="field"><label for="customerName">Твоё имя *</label><input id="customerName" name="name" placeholder="Например, Алексей" required maxlength="60"></div>
+            <div class="form-grid"><div class="field"><label for="customerPhone">Телефон *</label><input id="customerPhone" name="phone" type="tel" placeholder="+7 900 000-00-00" required maxlength="25"></div><div class="field"><label for="orderType">Получение *</label><select id="orderType" name="type"><option value="Самовывоз">Самовывоз</option><option value="Доставка">Доставка</option></select></div></div>
+            <div class="field" id="addressField" hidden><label for="customerAddress">Адрес доставки *</label><input id="customerAddress" name="address" placeholder="Улица, дом, квартира" maxlength="120"></div>
+            <div class="field"><label for="customerComment">Комментарий к заказу</label><textarea id="customerComment" name="comment" placeholder="Например, не добавлять острый соус"></textarea></div>
+            <div class="form-hint">Демонстрационный режим: заказ будет показан как оформленный, но не отправится в Telegram, ресторан или на сервер. Не вводи реальные персональные данные.</div>
+            <button class="btn btn-gold" type="submit">Подтвердить заказ · <span id="formTotal">0 ₽</span></button>
+          </form>`;
+        bindCheckoutForm();
+      });
+    });
+    function escapeHtml(value) { return value.replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch])); }
+    function bindCheckoutForm() {
+      $('closeCheckout').addEventListener('click',closeCheckout);
+      $('orderType').addEventListener('change', e => { const delivery=e.target.value==='Доставка';$('addressField').hidden=!delivery;$('customerAddress').required=delivery; });
+      $('checkoutForm').addEventListener('submit', e => {
+        e.preventDefault(); if (!cart.length) return;
+        const form=new FormData(e.currentTarget); const name=String(form.get('name')||'').trim(); const phone=String(form.get('phone')||'').trim(); const type=String(form.get('type')||'Самовывоз'); const address=String(form.get('address')||'').trim();
+        if(!name||!phone||(type==='Доставка'&&!address)){showToast('Заполни обязательные поля');return;}
+        const orderNumber='№'+String(Math.floor(1000+Math.random()*9000)); const orderSummary=cart.map(item=>`${item.name} × ${item.qty}`).join(', '); const orderTotal=subtotal();
+        $('checkoutContent').innerHTML=`<div class="success"><div class="success-mark">✓</div><h3>Заказ оформлен!</h3><p>Спасибо, ${escapeHtml(name)}! Это демонстрационное подтверждение. Твой заказ не отправлен в ресторан или Telegram.</p><div class="order-number">Демо-заказ ${orderNumber} · ${money(orderTotal)}</div><p><b>Состав:</b> ${escapeHtml(orderSummary)}<br><b>Получение:</b> ${escapeHtml(type)}${address?'<br><b>Адрес:</b> '+escapeHtml(address):''}</p><button class="btn btn-gold" id="finishOrder">Отлично!</button></div>`;
+        cart=[];renderCart();$('finishOrder').addEventListener('click',()=>{closeCheckout();location.reload();});
+      });
+    }
+    $('menuToggle').addEventListener('click', () => $('navLinks').classList.toggle('open'));
+    $('navLinks').addEventListener('click', e => { if(e.target.closest('a')) $('navLinks').classList.remove('open'); });
+    document.addEventListener('keydown', e => { if(e.key==='Escape'){closeCart();closeCheckout();} });
+    $('year').textContent = new Date().getFullYear();
+    renderProducts(); renderCart();
+  </script>
+</body>
+</html>
